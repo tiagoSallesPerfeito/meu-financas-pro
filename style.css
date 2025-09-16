@@ -185,6 +185,22 @@ button:hover {
     background-color: #303f9f;
 }
 
+.limpar-btn {
+    background-color: var(--accent-red);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.limpar-btn:hover {
+    background-color: #d32f2f;
+}
+
 .transaction-history-container ul {
     list-style: none;
 }
@@ -254,8 +270,11 @@ button:hover {
     flex: 1;
 }
 
-/* Responsividade */
+/* Responsividade para Telas Pequenas */
 @media (max-width: 768px) {
+    body {
+        min-height: auto;
+    }
     .dashboard-container {
         flex-direction: column;
         width: 100%;
@@ -266,17 +285,51 @@ button:hover {
     }
     .sidebar {
         width: 100%;
-        padding: 20px;
+        padding: 15px 10px;
         flex-direction: row;
-        justify-content: space-around;
+        justify-content: space-between;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
+        position: sticky; /* Mantém a barra de navegação visível */
+        top: 0;
+        z-index: 100;
     }
-    .sidebar-header { margin-bottom: 0; }
+    .sidebar-header {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+    }
     .nav-links {
+        display: none; /* Oculta a barra de navegação para simplificar, pode ser substituído por um menu hamburguer */
         flex-direction: row;
-        gap: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
     }
-    .content { padding: 20px; }
-    .content-header h1 { font-size: 1.8rem; }
+    .nav-item {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+    .content {
+        padding: 20px;
+    }
+    .content-header h1 {
+        font-size: 1.8rem;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+    .summary-cards, .charts-container, .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .card h3 {
+        font-size: 1.5rem;
+    }
+    .ia-chat-box {
+        height: 400px;
+    }
+    .chat-input-area {
+        flex-direction: column;
+    }
+    .chat-input-area button {
+        width: 100%;
+    }
 }
