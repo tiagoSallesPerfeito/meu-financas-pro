@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Finanças Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">✨</span>
+                <h2>Finanças Pro</h2>
+            </div>
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-item active">Dashboard</a>
+                <a href="#transacoes" class="nav-item">Transações</a>
+                <a href="#relatorios" class="nav-item">Relatórios</a>
+                <a href="#ia-assistente" class="nav-item">IA Assistente</a>
+                <a href="#ajuda" class="nav-item">Ajuda</a>
+            </nav>
+        </aside>
+
+        <section class="content">
+            <header class="content-header">
+                <h1>Dashboard</h1>
+            </header>
+
+            <div id="dashboard" class="content-section active">
+                <div class="summary-cards">
+                    <div class="card card-saldo">
+                        <span>Saldo Total</span>
+                        <h3 id="saldo-total">R$ 0,00</h3>
+                    </div>
+                    <div class="card card-receita">
+                        <span>Receitas</span>
+                        <h3 id="receita-total">R$ 0,00</h3>
+                    </div>
+                    <div class="card card-despesa">
+                        <span>Despesas</span>
+                        <h3 id="despesa-total">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h4>Gastos por Categoria</h4>
+                        <canvas id="grafico-despesas"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h4>Fluxo de Caixa</h4>
+                        <canvas id="grafico-fluxo-caixa"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="transacoes" class="content-section">
+                <div class="transaction-form-container">
+                    <h3>Adicionar Transação</h3>
+                    <form id="form-transacao" class="form-grid">
+                        <input type="text" id="descricao" placeholder="Descrição (ex: Aluguel)" required>
+                        <input type="number" id="valor" step="0.01" placeholder="Valor (ex: 1200.50)" required>
+                        <select id="tipo" required>
+                            <option value="receita">Receita</option>
+                            <option value="despesa">Despesa</option>
+                        </select>
+                        <input type="text" id="categoria" placeholder="Categoria (ex: Moradia)" required>
+                        <button type="submit">Adicionar</button>
+                    </form>
+                </div>
+                
+                <div class="transaction-history-container">
+                    <h3>Histórico de Transações</h3>
+                    <button id="limpar-transacoes-btn" class="limpar-btn">Limpar Tudo</button>
+                    <ul id="lista-transacoes"></ul>
+                </div>
+            </div>
+
+            <div id="relatorios" class="content-section">
+                <h3>Relatórios Avançados</h3>
+                <div class="relatorio-controls">
+                    <label>Filtro de Categoria:</label>
+                    <select id="filtro-categoria"></select>
+                    <button id="gerar-relatorio-btn">Gerar Relatório</button>
+                </div>
+                <div id="relatorio-container" class="report-box"></div>
+            </div>
+
+            <div id="ia-assistente" class="content-section">
+                <h3>IA Assistente</h3>
+                <div class="ia-chat-box">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message ia-message">
+                            <p>Olá! Diga-me uma transação, como "R$ 50 de despesa para cinema".</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="ia-input" placeholder="Digite seu comando...">
+                        <button id="enviar-ia-btn">Enviar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ajuda" class="content-section">
+                <h3>Como Usar o Minhas Finanças Pro</h3>
+                <p>Aqui você encontra um guia rápido sobre as funcionalidades do seu dashboard financeiro.</p>
+                
+                <div class="help-item">
+                    <h4>Dashboard</h4>
+                    <p>A página inicial mostra um resumo de suas finanças. O **Saldo Total** é a soma de suas receitas menos suas despesas. Os gráficos abaixo mostram a distribuição de seus gastos por categoria e o seu fluxo de caixa ao longo do tempo.</p>
+                </div>
+
+                <div class="help-item">
+                    <h4>Transações</h4>
+                    <p>Aqui você pode adicionar e visualizar todas as suas transações. Basta preencher o formulário com a **Descrição**, o **Valor**, o **Tipo** (receita ou despesa) e a **Categoria**. Você também pode apagar todas as transações com o botão **"Limpar Tudo"**.</p>
+                </div>
+
+                <div class="help-item">
+                    <h4>Relatórios</h4>
+                    <p>Nesta seção, você pode gerar relatórios detalhados com base nas categorias de suas transações. Basta selecionar uma categoria no filtro e clicar em **"Gerar Relatório"**.</p>
+                </div>
+                
+                <div class="help-item">
+                    <h4>IA Assistente</h4>
+                    <p>A IA torna o registro de transações muito mais rápido. Basta digitar sua transação em linguagem natural, como **"gastei 25 no café"** ou **"recebi 1200 de salário"**, e a IA irá adicioná-la para você.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
